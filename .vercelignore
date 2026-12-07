@@ -2,3 +2,7 @@ tests
 database/local
 docs
 .env*
+PUBLICAR.bat
+DEPLOY.bat
+*.bundle
+logs

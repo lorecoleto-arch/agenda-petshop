@@ -1,4 +1,17 @@
+# dependências e banco local de desenvolvimento
 node_modules/
 database/local/
-.env*
+
+# credenciais: nenhum .env vai para o GitHub, exceto o modelo
+.env
+.env.*
+!.env.example
+
+# vínculo local com a Vercel
 .vercel/
+
+# arquivos usados só para publicar a primeira vez
+PUBLICAR.bat
+*.bundle
+logs/
+DEPLOY.bat
