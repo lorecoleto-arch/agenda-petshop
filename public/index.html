@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda PetShop</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="marca-icone">🐾</span>
+      <div>
+        <strong>Agenda PetShop</strong>
+        <small>Banho &amp; Tosa</small>
+      </div>
+    </div>
+    <nav class="abas" role="tablist">
+      <button class="aba ativa" data-aba="agenda">Agenda</button>
+      <button class="aba" data-aba="pets">Pets</button>
+      <button class="aba" data-aba="tutores">Tutores</button>
+      <button class="aba" data-aba="servicos">Serviços</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== AGENDA ===================== -->
+    <section id="aba-agenda" class="painel ativo">
+      <div class="cartoes" id="resumo"></div>
+
+      <div class="grade">
+        <div class="bloco">
+          <div class="bloco-topo">
+            <h2>Atendimentos do dia</h2>
+            <div class="navegar-dia">
+              <button class="btn-icone" id="dia-anterior" title="Dia anterior">‹</button>
+              <input type="date" id="filtro-data">
+              <button class="btn-icone" id="dia-seguinte" title="Próximo dia">›</button>
+              <button class="btn-link" id="dia-hoje">Hoje</button>
+            </div>
+          </div>
+          <ul class="lista-agenda" id="lista-agenda"></ul>
+        </div>
+
+        <form class="bloco formulario" id="form-agendamento">
+          <h2>Novo agendamento</h2>
+          <label>Pet
+            <select name="pet_id" required></select>
+          </label>
+          <label>Serviço
+            <select name="servico_id" required></select>
+          </label>
+          <label>Data e hora
+            <input type="datetime-local" name="inicio" step="1800" required>
+          </label>
+          <label><span>Observação <span class="opcional">(opcional)</span></span>
+            <input type="text" name="observacao" maxlength="120" placeholder="Ex.: pet tem medo de secador">
+          </label>
+          <p class="preco-estimado" id="preco-estimado"></p>
+          <button type="submit" class="btn">Agendar</button>
+          <p class="dica">Funcionamento: segunda a sábado, 8h às 18h. Um atendimento por vez.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== PETS ===================== -->
+    <section id="aba-pets" class="painel">
+      <div class="grade">
+        <div class="bloco">
+          <h2>Pets cadastrados</h2>
+          <div class="tabela-rolagem">
+            <table>
+              <thead><tr><th>Nome</th><th>Espécie</th><th>Raça</th><th>Porte</th><th>Tutor</th><th></th></tr></thead>
+              <tbody id="tabela-pets"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <form class="bloco formulario" id="form-pet">
+          <h2 data-titulo="Novo pet">Novo pet</h2>
+          <input type="hidden" name="id">
+          <label>Nome <input type="text" name="nome" required maxlength="60"></label>
+          <label>Espécie
+            <select name="especie" required>
+              <option>Cachorro</option><option>Gato</option>
+            </select>
+          </label>
+          <label><span>Raça <span class="opcional">(opcional)</span></span><input type="text" name="raca" maxlength="60"></label>
+          <label>Porte
+            <select name="porte" required>
+              <option value="P">P (pequeno)</option><option value="M">M (médio)</option><option value="G">G (grande)</option>
+            </select>
+          </label>
+          <label>Tutor <select name="tutor_id" required></select></label>
+          <div class="acoes-form">
+            <button type="submit" class="btn">Salvar</button>
+            <button type="button" class="btn btn-secundario" data-cancelar hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== TUTORES ===================== -->
+    <section id="aba-tutores" class="painel">
+      <div class="grade">
+        <div class="bloco">
+          <h2>Tutores</h2>
+          <div class="tabela-rolagem">
+            <table>
+              <thead><tr><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Pets</th><th></th></tr></thead>
+              <tbody id="tabela-tutores"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <form class="bloco formulario" id="form-tutor">
+          <h2 data-titulo="Novo tutor">Novo tutor</h2>
+          <input type="hidden" name="id">
+          <label>Nome <input type="text" name="nome" required maxlength="80"></label>
+          <label>Telefone <input type="tel" name="telefone" required maxlength="20" placeholder="(16) 99999-9999"></label>
+          <label><span>E-mail <span class="opcional">(opcional)</span></span><input type="email" name="email" maxlength="80"></label>
+          <div class="acoes-form">
+            <button type="submit" class="btn">Salvar</button>
+            <button type="button" class="btn btn-secundario" data-cancelar hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <section id="aba-servicos" class="painel">
+      <div class="bloco">
+        <h2>Tabela de serviços</h2>
+        <p class="dica">O preço final depende do porte: P = base, M = +20%, G = +50%. O valor fica gravado no agendamento, então mudar a tabela depois não altera o que já foi marcado.</p>
+        <div class="tabela-rolagem">
+          <table>
+            <thead><tr><th>Serviço</th><th>Duração</th><th>Porte P</th><th>Porte M</th><th>Porte G</th></tr></thead>
+            <tbody id="tabela-servicos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Programação para Web II · UNAERP · Lorena Coleto · Leticia Bemfica · Pedro Henrique Barbosa Martins · Samuel Jacinto Soares
+  </footer>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

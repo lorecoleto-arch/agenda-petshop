@@ -1,0 +1,4 @@
+tests
+database/local
+docs
+.env*

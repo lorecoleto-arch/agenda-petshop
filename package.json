@@ -1,0 +1,32 @@
+{
+  "name": "agenda-petshop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sistema de agendamento de banho e tosa para petshop, com deploy e banco de dados na nuvem - Programação para Web II (UNAERP)",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "banco": "node --env-file-if-exists=.env.local scripts/preparar-banco.js",
+    "banco:reset": "node --env-file-if-exists=.env.local scripts/preparar-banco.js --reset"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "contributors": [
+    "Lorena Coleto - 842835",
+    "Leticia Bemfica - 843937",
+    "Pedro Henrique Barbosa Martins - 843044",
+    "Samuel Jacinto Soares - 842870"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^5.0.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0"
+  }
+}

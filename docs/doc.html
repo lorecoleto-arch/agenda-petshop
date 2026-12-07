@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Agenda PetShop — Documentação Técnica (deploy e banco na nuvem)</title>
+<style>
+@page { size: A4; margin: 22mm 20mm 22mm 20mm;
+  @bottom-center { content: "Agenda PetShop · Documentação Técnica · página " counter(page); font: 8.5pt Arial; color: #6b6f76; } }
+@page :first { @bottom-center { content: ""; } }
+* { box-sizing: border-box; }
+body { font: 10.5pt/1.5 Arial, sans-serif; color: #1c2b2a; margin: 0; }
+h1, h2, h3 { color: #0f766e; line-height: 1.25; break-after: avoid; }
+h1 { font-size: 16pt; margin: 22pt 0 7pt; }
+h2 { font-size: 12.5pt; margin: 14pt 0 5pt; }
+p { margin: 0 0 7pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; } li { margin-bottom: 3pt; }
+table { break-inside: avoid; width: 100%; border-collapse: collapse; margin: 5pt 0 10pt; font-size: 9.5pt; line-height: 1.4; }
+th { background: #0f766e; color: #fff; text-align: left; }
+th, td { border: 1px solid #d9d4c7; padding: 4.5pt 7pt; vertical-align: top; }
+tr { break-inside: avoid; } tr:nth-child(odd) td { background: #f7f5f0; } thead { display: table-header-group; }
+code { font: 9pt Consolas, monospace; color: #8a3b12; }
+pre { font: 8.8pt/1.45 Consolas, monospace; background: #f1efe8; padding: 8pt 10pt; margin: 5pt 0 10pt; white-space: pre-wrap; break-inside: avoid; }
+figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+figure img { width: 78%; border: 1px solid #d9d4c7; }
+figcaption { font-size: 8.8pt; color: #6b6f76; margin-top: 3pt; }
+a { color: #0f766e; }
+.url { border: 1.5px solid #0f766e; background: #eef6f4; padding: 10pt 12pt; margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+.url a { font-size: 13pt; font-weight: bold; } .url small { display: block; color: #4e5d5b; margin-top: 2pt; }
+.capa { height: 248mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
+.capa .inst b { font-size: 11.5pt; } .capa .cinza { color: #6b6f76; }
+.capa h1 { color: #111; font-size: 28pt; margin: 4pt 0; } .capa .tag { color: #0f766e; font-weight: bold; }
+.capa .url { margin: 18pt auto 0; width: 120mm; }
+.capa p { margin: 0 0 5pt; }
+</style>
+</head>
+<body>
+<section class="capa">
+  <div class="inst"><p><b>UNIVERSIDADE DE RIBEIRÃO PRETO — UNAERP</b></p><p>Disciplina: Programação para Web II</p><p>Professor: Thiago Nicola Cajuela Garcia</p></div>
+  <div>
+    <p class="tag">CONTINUAÇÃO DO PROJETO</p><p class="cinza">Deploy e banco de dados em nuvem</p>
+    <h1>Agenda PetShop</h1><p style="font-size:13pt">Documentação Técnica</p>
+    <p class="cinza"><i>Node.js, Express e PostgreSQL, publicados na Vercel e no Neon</i></p>
+    <div class="url"><a href="https://agenda-petshop-theta.vercel.app">agenda-petshop-theta.vercel.app</a><small>URL de acesso ao sistema</small></div>
+  </div>
+  <div><p class="tag">Integrantes</p><p>Lorena Coleto — RA 842835</p><p>Leticia Bemfica — RA 843937</p><p>Pedro Henrique Barbosa Martins — RA 843044</p><p>Samuel Jacinto Soares — RA 842870</p></div>
+  <div class="cinza"><p>Ribeirão Preto</p><p>2026</p></div>
+</section>
+
+<h1 style="margin-top:0">1. Acesso ao sistema</h1>
+<div class="url"><a href="https://agenda-petshop-theta.vercel.app">https://agenda-petshop-theta.vercel.app</a><small>Abre direto no navegador, sem instalar nada e sem login</small></div>
+<p>Para conferir que o servidor está na nuvem e conectado ao banco, acesse <a href="https://agenda-petshop-theta.vercel.app/api/saude">/api/saude</a>. A resposta informa o ambiente, a versão do PostgreSQL e o horário de Brasília.</p>
+<p><b>Observação:</b> o banco gratuito entra em repouso quando fica um tempo sem uso. Por isso, a primeira tela pode demorar um pouco mais para carregar.</p>
+<figure><img src="agenda.png" alt="Tela da agenda com os atendimentos do dia"><figcaption>Figura 1. Sistema publicado, lendo a agenda do banco na nuvem.</figcaption></figure>
+
+<h1>2. O sistema</h1>
+<p>O Agenda PetShop organiza os atendimentos de banho e tosa de um petshop: cadastro de tutores e pets, marcação de horários, conclusão ou cancelamento dos atendimentos e resumo do faturamento do mês. Esta entrega continua a anterior: as telas e as regras são as mesmas. O que mudou foi onde o sistema roda e onde os dados ficam.</p>
+<h2>2.1 O que mudou em relação à entrega anterior</h2>
+<table><thead><tr><th style="width:21%">Parte</th><th style="width:34%">Entrega anterior</th><th>Esta entrega</th></tr></thead><tbody>
+<tr><td>Acesso</td><td><code>localhost:3000</code>, só no computador</td><td>URL pública com HTTPS</td></tr>
+<tr><td>Servidor</td><td>Processo Node iniciado à mão</td><td>Vercel, região de São Paulo (gru1)</td></tr>
+<tr><td>Banco</td><td>SQLite, arquivo no computador</td><td>PostgreSQL 18 no Neon, região de São Paulo</td></tr>
+<tr><td>Acesso ao banco</td><td>Síncrono (<code>node:sqlite</code>)</td><td>Assíncrono (<code>pg</code>), com pool de conexões</td></tr>
+<tr><td>Framework</td><td>Express 4</td><td>Express 5, que trata os erros de funções <code>async</code></td></tr>
+<tr><td>Horários sobrepostos</td><td>Conferidos só no service</td><td>Conferidos no service e travados no banco</td></tr>
+<tr><td>Testes</td><td>Manuais</td><td>15 testes automáticos (<code>npm test</code>)</td></tr>
+</tbody></table>
+<h2>2.2 Regras de negócio</h2>
+<p>Todas ficam no servidor, na camada de serviço, e valem mesmo se alguém chamar a API diretamente.</p>
+<table><thead><tr><th style="width:8%">#</th><th>Regra</th><th style="width:14%">Resposta</th></tr></thead><tbody>
+<tr><td>R1</td><td>Não agenda em horário que já passou.</td><td>400</td></tr>
+<tr><td>R2</td><td>Fechado aos domingos.</td><td>400</td></tr>
+<tr><td>R3</td><td>O serviço inteiro precisa caber entre 8h e 18h (considera a duração).</td><td>400</td></tr>
+<tr><td>R4</td><td>Dois agendamentos ativos não podem se sobrepor (um único profissional).</td><td>409</td></tr>
+<tr><td>R5</td><td>Preço = base × porte (P 1,0 · M 1,2 · G 1,5), gravado no agendamento.</td><td>—</td></tr>
+<tr><td>R6</td><td>Status só vai de "agendado" para "concluído" ou "cancelado".</td><td>409</td></tr>
+<tr><td>R7</td><td>Não exclui tutor com pets nem pet com agendamentos.</td><td>409</td></tr>
+</tbody></table>
+<figure><img src="conflito.png" alt="Mensagem de horário ocupado na tela"><figcaption>Figura 2. Regra R4 no ar: Bob às 09:30 é recusado porque o Tinho ocupa o horário das 09:00 às 10:00.</figcaption></figure>
+
+<h1>3. Arquitetura</h1>
+<p>A arquitetura em camadas com API REST foi mantida. Na troca de banco, o SQL mudou só nos repositories e na configuração. Nos services e controllers, a lógica continuou a mesma: entraram <code>async</code> e <code>await</code>, porque o banco agora é acessado pela rede.</p>
+<pre>NAVEGADOR     public/ (HTML, CSS, JS)      entregue pela CDN da Vercel
+     │  HTTPS + JSON
+     ▼
+VERCEL        função Node.js 24, São Paulo
+  ROTAS         src/routes/                verbo + URL → controller
+  CONTROLLER    src/controllers/           lê a requisição, devolve JSON + status
+  SERVICE       src/services/              regras R1–R7
+  REPOSITORY    src/repositories/          único lugar com SQL das telas
+     │  conexão criptografada (SSL)
+     ▼
+NEON          PostgreSQL 18, São Paulo
+
+Erros: AppError ou erro do banco → middleware tratarErros → { "erro": "..." }</pre>
+<table><thead><tr><th style="width:18%">Camada</th><th>Responsabilidade</th><th style="width:26%">Não pode</th></tr></thead><tbody>
+<tr><td>Controller</td><td>Traduzir HTTP: ler a requisição, chamar o service, escolher o status.</td><td>Regra ou SQL</td></tr>
+<tr><td>Service</td><td>Validar dados e aplicar as regras de negócio.</td><td>Conhecer HTTP ou SQL</td></tr>
+<tr><td>Repository</td><td>Executar SQL parametrizado e devolver os dados.</td><td>Decidir regras</td></tr>
+<tr><td>View</td><td>Exibir dados e mostrar as mensagens do servidor.</td><td>Decidir regras</td></tr>
+</tbody></table>
+
+<h1>4. Deploy</h1>
+<h2>4.1 Por que a Vercel</h2>
+<ul><li>Reconhece um projeto Express sem precisar de servidor próprio.</li><li>Oferece HTTPS, URL pública e logs no plano gratuito.</li><li>Tem região em São Paulo, perto de quem usa e do banco.</li><li>Cada publicação fica guardada e dá para voltar a uma versão anterior.</li></ul>
+<h2>4.2 Como foi publicado</h2>
+<ol><li>Login na conta: <code>vercel login</code>.</li><li>Criação do projeto: <code>vercel link</code>.</li><li>Criação do banco pela integração com o Neon, que cadastra a variável <code>DATABASE_URL</code> no projeto.</li><li>Criação das tabelas e dos dados de exemplo: <code>npm run banco</code>.</li><li>Publicação: <code>vercel deploy --prod</code>.</li></ol>
+<p>O arquivo <code>src/app.js</code> exporta a aplicação e é o que a Vercel executa. O <code>src/server.js</code>, que abre a porta 3000, é usado só no computador. O <code>vercel.json</code> define a região e os cabeçalhos de segurança.</p>
+<h2>4.3 Diferença para o servidor local</h2>
+<p>No computador, um processo Node fica aberto o tempo todo. Na Vercel, o código roda em funções iniciadas conforme a demanda, e pode haver mais de uma cópia ao mesmo tempo. Por isso, nada importante fica na memória ou no disco do servidor: todos os dados ficam no PostgreSQL.</p>
+
+<h1>5. Banco de dados em nuvem</h1>
+<h2>5.1 Por que PostgreSQL no Neon</h2>
+<ul><li>O SQLite é um arquivo local e não serviria: o disco da função na nuvem é temporário.</li><li>PostgreSQL é um banco relacional completo, então tabelas e relacionamentos foram mantidos.</li><li>O Neon tem plano gratuito, região em São Paulo e integração com a Vercel.</li><li>Ele reaproveita conexões, o que combina com várias funções acessando o mesmo banco.</li></ul>
+<h2>5.2 Estrutura</h2>
+<pre>tutores      (id, nome, telefone, email)
+  └─&lt; pets         (id, nome, especie, raca, porte, tutor_id)
+        └─&lt; agendamentos (id, pet_id, servico_id, inicio, fim, valor, status, observacao)
+servicos     (id, nome, preco_base, duracao_min) ─&lt; agendamentos</pre>
+<p>O script completo está em <code>database/schema.sql</code>. Datas usam <code>TIMESTAMP</code> e valores usam <code>NUMERIC(10,2)</code>. Chaves estrangeiras e <code>CHECK</code> reforçam no banco as regras do service.</p>
+
+<h1>6. Desafios e soluções</h1>
+<h2>6.1 Dois agendamentos no mesmo instante</h2>
+<p>O service consulta se há conflito e depois grava. Na nuvem, duas pessoas podem passar pela consulta ao mesmo tempo, antes de qualquer uma gravar. A solução foi criar uma restrição no PostgreSQL, que recusa intervalos sobrepostos entre agendamentos ativos:</p>
+<pre>CONSTRAINT sem_sobreposicao
+  EXCLUDE USING gist (tsrange(inicio, fim) WITH &amp;&amp;) WHERE (status = 'agendado')</pre>
+<p>A consulta continua existindo para gerar a mensagem com o nome do pet. A restrição é a garantia final, e o erro dela (<code>23P01</code>) vira resposta 409.</p>
+<h2>6.2 Fuso horário</h2>
+<p>Os servidores da nuvem usam UTC, três horas à frente de Brasília. Sem ajuste, o sistema recusaria horários válidos como se já tivessem passado. O fuso <code>America/Sao_Paulo</code> é fixado em <code>src/config/fuso.js</code>, carregado antes de tudo.</p>
+<h2>6.3 Banco acessado pela rede</h2>
+<p>O SQLite respondia na hora. O PostgreSQL responde pela rede, então as funções passaram a usar <code>async</code> e <code>await</code>. O Express 5 encaminha os erros dessas funções para o <code>tratarErros</code>, e os controllers continuam sem <code>try/catch</code>.</p>
+
+<h1>7. API</h1>
+<table><thead><tr><th style="width:58%">Rotas (prefixo /api)</th><th>Função</th></tr></thead><tbody>
+<tr><td><code>GET /saude</code></td><td>Situação do servidor e do banco</td></tr>
+<tr><td><code>GET, POST /tutores · GET, PUT, DELETE /tutores/:id</code></td><td>CRUD de tutores</td></tr>
+<tr><td><code>GET, POST /pets · GET, PUT, DELETE /pets/:id</code></td><td>CRUD de pets</td></tr>
+<tr><td><code>GET /servicos</code></td><td>Serviços com preço por porte</td></tr>
+<tr><td><code>GET /agendamentos?data=&amp;status= · GET /agendamentos/:id</code></td><td>Listar e buscar agendamentos</td></tr>
+<tr><td><code>POST /agendamentos · PATCH /agendamentos/:id/status</code></td><td>Criar (R1–R5) · concluir ou cancelar (R6)</td></tr>
+<tr><td><code>GET /agendamentos/resumo</code></td><td>Números do painel</td></tr>
+</tbody></table>
+<p>Códigos de status: 200 OK, 201 criado, 204 excluído, 400 dados inválidos, 404 não encontrado, 409 conflito com o estado atual, 500 erro interno.</p>
+
+<h1>8. Segurança</h1>
+<ul>
+<li><b>Senha do banco:</b> fica na variável de ambiente <code>DATABASE_URL</code>, fora do código.</li>
+<li><b>Conexão:</b> HTTPS entre navegador e servidor; SSL com certificado conferido entre servidor e banco.</li>
+<li><b>SQL Injection:</b> as consultas enviam os valores separados do SQL (<code>$1</code>, <code>$2</code>).</li>
+<li><b>XSS:</b> a tela escapa os textos digitados pelo usuário com a função <code>esc()</code>.</li>
+<li><b>Validação:</b> feita no servidor, com limite de tamanho por campo.</li>
+<li><b>Erros:</b> falhas inesperadas viram 500 sem expor detalhes; o detalhe fica nos logs da Vercel.</li>
+<li><b>Dados:</b> telefones e e-mails de exemplo são fictícios.</li>
+</ul>
+<p><b>Limitação conhecida:</b> o sistema ainda não tem login. Quem tiver o link consegue cadastrar, editar e excluir dados.</p>
+
+<h1>9. Testes</h1>
+<p>Os testes foram feitos em quatro lugares, e os do ambiente publicado são de 25/11/2026:</p>
+<table><thead><tr><th style="width:30%">Onde foi realizado</th><th>O que foi testado</th><th style="width:27%">Resultado</th></tr></thead><tbody>
+<tr><td><b>No computador</b>: Node.js 24, com PostgreSQL em memória</td><td>15 testes automáticos: regras R1 a R7, fuso, cadastros e entradas inválidas</td><td>15 aprovados, nenhuma falha</td></tr>
+<tr><td><b>No site publicado</b> (Vercel), pela API</td><td>Regras R1, R2, R3, R4, R6 e R7; criar, editar e excluir tutor</td><td>Respostas como esperado</td></tr>
+<tr><td><b>No site publicado</b> (Vercel), pela API</td><td>12 pedidos simultâneos para o mesmo horário</td><td>1 aceito (201) e 11 recusados (409)</td></tr>
+<tr><td><b>No banco da nuvem</b> (Neon), direto no PostgreSQL</td><td>5 gravações simultâneas no mesmo horário</td><td>1 gravada e 4 recusadas (23P01)</td></tr>
+<tr><td><b>No navegador</b> (Chrome), no site publicado</td><td>Agendar em horário ocupado pela tela</td><td>Aviso exibido (Figura 2)</td></tr>
+</tbody></table>
+<p>Os testes automáticos estão em <code>tests/api.test.js</code>, rodam com <code>npm test</code> e usam o testador do próprio Node (<code>node:test</code>). O banco em memória evita mexer nos dados da nuvem. Depois dos testes no ambiente publicado, os dados de exemplo foram restaurados.</p>
+
+<h1>10. Como executar</h1>
+<table><thead><tr><th style="width:34%">Comando</th><th>O que faz</th></tr></thead><tbody>
+<tr><td><code>npm install</code></td><td>Instala as dependências (Node.js 24)</td></tr>
+<tr><td><code>npm start</code></td><td>Roda no computador, em <code>localhost:3000</code>, com um PostgreSQL local embutido (PGlite)</td></tr>
+<tr><td><code>npm test</code></td><td>Executa os testes automáticos</td></tr>
+<tr><td><code>npm run banco</code></td><td>Cria as tabelas na nuvem sem apagar dados (precisa do <code>.env.local</code>)</td></tr>
+<tr><td><code>npm run banco:reset</code></td><td>Apaga tudo e restaura os dados de exemplo com as datas do dia</td></tr>
+<tr><td><code>vercel deploy --prod</code></td><td>Publica uma nova versão</td></tr>
+</tbody></table>
+<p><b>Próximos passos:</b> login com senha criptografada, vários profissionais e publicação automática a partir do repositório.</p>
+</body>
+</html>
