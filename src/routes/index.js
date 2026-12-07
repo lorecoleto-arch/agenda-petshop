@@ -6,10 +6,21 @@ import * as petController from '../controllers/petController.js';
 import * as servicoController from '../controllers/servicoController.js';
 import * as agendamentoController from '../controllers/agendamentoController.js';
 import * as saudeController from '../controllers/saudeController.js';
+import * as authController from '../controllers/authController.js';
+import { exigirLogin } from '../middlewares/autenticar.js';
 
 const rotas = Router();
 
+// ---------- rotas públicas ----------
 rotas.get('/saude', saudeController.verificar);
+rotas.post('/auth/cadastro', authController.cadastrar);
+rotas.post('/auth/login', authController.entrar);
+
+// ---------- daqui para baixo, só com login ----------
+rotas.use(exigirLogin);
+
+rotas.get('/auth/me', authController.eu);
+rotas.post('/auth/logout', authController.sair);
 
 rotas.get('/tutores', tutorController.listar);
 rotas.get('/tutores/:id', tutorController.buscar);

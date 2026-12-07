@@ -5,7 +5,7 @@ delete process.env.DATABASE_URL;
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
-let servidor, base, banco;
+let servidor, base, banco, cookie;
 
 before(async () => {
   const { default: app } = await import('../src/app.js');
@@ -13,6 +13,13 @@ before(async () => {
   banco = await obterConexao();
   servidor = app.listen(0);
   base = `http://localhost:${servidor.address().port}/api`;
+  // Os testes de negócio rodam logados com o usuário de demonstração
+  const r = await fetch(`${base}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'demo@petshop.com', senha: 'petshop123' }),
+  });
+  cookie = r.headers.get('set-cookie').split(';')[0];
 });
 
 after(async () => {
@@ -20,10 +27,10 @@ after(async () => {
   await banco.fechar();
 });
 
-async function chamar(metodo, url, corpo) {
+async function chamar(metodo, url, corpo, { semLogin = false, comCookie = cookie } = {}) {
   const r = await fetch(base + url, {
     method: metodo,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(semLogin ? {} : { Cookie: comCookie }) },
     body: corpo === undefined ? undefined : JSON.stringify(corpo),
   });
   return { status: r.status, dados: r.status === 204 ? null : await r.json() };
@@ -133,7 +140,7 @@ test('entradas inválidas não viram erro 500', async () => {
   assert.equal((await chamar('GET', "/agendamentos?data=' OR 1=1 --")).status, 400);
   assert.equal((await chamar('GET', '/agendamentos?status=outro')).status, 400);
   assert.equal((await chamar('GET', '/nada')).status, 404);
-  const r = await fetch(`${base}/tutores`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{' });
+  const r = await fetch(`${base}/tutores`, { method: 'POST', headers: { 'Content-Type': 'application/json', Cookie: cookie }, body: '{' });
   assert.equal(r.status, 400);
 });
 
@@ -144,4 +151,96 @@ test('resumo e preços', async () => {
   }
   const servicos = await chamar('GET', '/servicos');
   assert.deepEqual(servicos.dados[0].precos, { P: 50, M: 60, G: 75 });
+});
+
+// ---------------- autenticação ----------------
+test('AUTH: sem login, as rotas de dados devolvem 401', async () => {
+  for (const [metodo, url] of [['GET', '/tutores'], ['POST', '/pets'], ['PUT', '/tutores/1'],
+    ['DELETE', '/pets/1'], ['GET', '/agendamentos'], ['PATCH', '/agendamentos/1/status'], ['GET', '/auth/me']]) {
+    const corpo = metodo === 'GET' ? undefined : {};
+    assert.equal((await chamar(metodo, url, corpo, { semLogin: true })).status, 401, `${metodo} ${url}`);
+  }
+  assert.equal((await chamar('GET', '/tutores', undefined, { comCookie: 'sessao=token-inventado' })).status, 401);
+  assert.equal((await chamar('GET', '/saude', undefined, { semLogin: true })).status, 200); // pública
+});
+
+test('AUTH: cadastro grava só o hash da senha e já devolve sessão', async () => {
+  const r = await fetch(`${base}/auth/cadastro`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nome: 'Maria', email: 'Maria@Teste.com', senha: 'segredo123' }),
+  });
+  assert.equal(r.status, 201);
+  const usuario = await r.json();
+  assert.equal(usuario.email, 'maria@teste.com');
+  assert.equal(usuario.senha_hash, undefined);
+  const set = r.headers.get('set-cookie');
+  assert.match(set, /HttpOnly/i);
+  assert.match(set, /SameSite=Lax/i);
+
+  const { rows } = await banco.query("SELECT senha_hash FROM usuarios WHERE email = 'maria@teste.com'", []);
+  assert.match(rows[0].senha_hash, /^scrypt\$[0-9a-f]{32}\$[0-9a-f]{128}$/);
+  assert.ok(!rows[0].senha_hash.includes('segredo123'));
+
+  const eu = await chamar('GET', '/auth/me', undefined, { comCookie: set.split(';')[0] });
+  assert.equal(eu.status, 200);
+  assert.equal(eu.dados.nome, 'Maria');
+});
+
+test('AUTH: validações do cadastro', async () => {
+  const cadastrar = (dados) => chamar('POST', '/auth/cadastro', dados, { semLogin: true });
+  assert.equal((await cadastrar({ nome: 'A', email: 'a@a.com', senha: 'curta' })).status, 400);
+  assert.equal((await cadastrar({ nome: 'A', email: 'sem-arroba', senha: 'segredo123' })).status, 400);
+  assert.equal((await cadastrar({ nome: '', email: 'b@b.com', senha: 'segredo123' })).status, 400);
+  assert.equal((await cadastrar({ nome: 'Outro', email: 'DEMO@petshop.com', senha: 'segredo123' })).status, 409);
+});
+
+test('AUTH: senha errada dá 401 com mensagem genérica', async () => {
+  const errada = await chamar('POST', '/auth/login', { email: 'demo@petshop.com', senha: 'errada123' }, { semLogin: true });
+  const inexistente = await chamar('POST', '/auth/login', { email: 'ninguem@x.com', senha: 'errada123' }, { semLogin: true });
+  assert.equal(errada.status, 401);
+  assert.equal(inexistente.status, 401);
+  assert.equal(errada.dados.erro, inexistente.dados.erro);
+});
+
+test('AUTH: depois do logout o token não vale mais', async () => {
+  const r = await fetch(`${base}/auth/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'demo@petshop.com', senha: 'petshop123' }),
+  });
+  const meuCookie = r.headers.get('set-cookie').split(';')[0];
+  assert.equal((await chamar('GET', '/tutores', undefined, { comCookie: meuCookie })).status, 200);
+  assert.equal((await chamar('POST', '/auth/logout', undefined, { comCookie: meuCookie })).status, 204);
+  assert.equal((await chamar('GET', '/tutores', undefined, { comCookie: meuCookie })).status, 401);
+});
+
+test('AUTH: sessão vencida não vale', async () => {
+  const r = await fetch(`${base}/auth/login`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'demo@petshop.com', senha: 'petshop123' }),
+  });
+  const meuCookie = r.headers.get('set-cookie').split(';')[0];
+  const token = meuCookie.split('=')[1];
+  const bearer = await fetch(`${base}/tutores`, { headers: { Authorization: `Bearer ${token}` } });
+  assert.equal(bearer.status, 200); // o mesmo token também vale no cabeçalho Authorization
+  await banco.query(
+    "UPDATE sessoes SET expira_em = CURRENT_TIMESTAMP - interval '1 minute' WHERE id = (SELECT MAX(id) FROM sessoes)", []);
+  assert.equal((await chamar('GET', '/tutores', undefined, { comCookie: meuCookie })).status, 401);
+});
+
+test('docs/schema.sql é igual ao schema que o sistema usa', async () => {
+  const fs = await import('node:fs/promises');
+  const usado = await fs.readFile(new URL('../database/schema.sql', import.meta.url), 'utf8');
+  const documentado = await fs.readFile(new URL('../docs/schema.sql', import.meta.url), 'utf8');
+  assert.equal(documentado, usado, 'Copie database/schema.sql para docs/schema.sql');
+});
+
+test('nomes do banco em snake_case', async () => {
+  const { rows } = await banco.query(`
+    SELECT table_name, column_name FROM information_schema.columns
+    WHERE table_schema = 'public'`, []);
+  assert.ok(rows.length > 0);
+  for (const { table_name, column_name } of rows) {
+    assert.match(table_name, /^[a-z][a-z0-9_]*$/);
+    assert.match(column_name, /^[a-z][a-z0-9_]*$/, `${table_name}.${column_name}`);
+  }
 });
