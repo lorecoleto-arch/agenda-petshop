@@ -243,8 +243,17 @@ async function carregarServicos() {
     </tr>`).join('');
 }
 
+// ---------------- sessão ----------------
+$('#sair').addEventListener('click', () => tentar(async () => {
+  await api.sair();
+  window.location.replace('/login.html');
+}));
+
 // ---------------- início ----------------
 tentar(async () => {
+  const usuario = await api.eu(); // sem sessão, o api.js manda para o login
+  $('#usuario-nome').textContent = `Olá, ${usuario.nome.split(' ')[0]}`;
+  document.body.classList.remove('aguardando-login');
   await Promise.all([carregarServicos(), carregarResumo(), carregarAgenda()]);
   await recarregarCadastros();
 });

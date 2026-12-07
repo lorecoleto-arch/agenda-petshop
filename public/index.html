@@ -7,7 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="aguardando-login">
   <header class="topo">
     <div class="marca">
       <span class="marca-icone">🐾</span>
@@ -22,6 +22,10 @@
       <button class="aba" data-aba="tutores">Tutores</button>
       <button class="aba" data-aba="servicos">Serviços</button>
     </nav>
+    <div class="usuario">
+      <span id="usuario-nome"></span>
+      <button class="btn btn-secundario btn-pequeno" id="sair" type="button">Sair</button>
+    </div>
   </header>
 
   <main>

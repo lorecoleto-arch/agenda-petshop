@@ -6,6 +6,11 @@ async function requisitar(metodo, url, corpo) {
     headers: corpo ? { 'Content-Type': 'application/json' } : {},
     body: corpo ? JSON.stringify(corpo) : undefined,
   });
+  // Sessão ausente ou vencida: volta para a tela de login
+  if (resposta.status === 401 && !window.location.pathname.startsWith('/login')) {
+    window.location.replace('/login.html');
+    throw new Error('Faça login para continuar');
+  }
   if (resposta.status === 204) return null;
   const dados = await resposta.json();
   if (!resposta.ok) throw new Error(dados.erro || 'Erro inesperado');
@@ -13,6 +18,11 @@ async function requisitar(metodo, url, corpo) {
 }
 
 export const api = {
+  cadastrar: (dados) => requisitar('POST', '/auth/cadastro', dados),
+  entrar: (dados) => requisitar('POST', '/auth/login', dados),
+  sair: () => requisitar('POST', '/auth/logout'),
+  eu: () => requisitar('GET', '/auth/me'),
+
   resumo: () => requisitar('GET', '/agendamentos/resumo'),
   agendamentos: (data) => requisitar('GET', `/agendamentos?data=${encodeURIComponent(data)}`),
   criarAgendamento: (dados) => requisitar('POST', '/agendamentos', dados),
