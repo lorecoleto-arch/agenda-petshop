@@ -1,19 +1,36 @@
 // Cria as tabelas e insere os dados de exemplo (só se o banco estiver vazio).
 import fs from 'node:fs/promises';
 import { paraTextoDataHora, somarMinutos } from '../utils/datas.js';
+import { gerarHash } from '../utils/senha.js';
 
 export async function criarTabelas(banco) {
   const schema = await fs.readFile(new URL('../../database/schema.sql', import.meta.url), 'utf8');
   await banco.exec(schema);
 }
 
+// Na nuvem várias instâncias podem subir ao mesmo tempo e rodar o schema juntas.
+// Se outra instância criou a tabela primeiro, o erro de "já existe" pode ser ignorado.
+export async function garantirTabelas(banco) {
+  try {
+    await criarTabelas(banco);
+  } catch (erro) {
+    if (!['42P07', '23505'].includes(erro.code)) throw erro;
+  }
+}
+
 export async function apagarTabelas(banco) {
-  await banco.exec('DROP TABLE IF EXISTS agendamentos, servicos, pets, tutores');
+  await banco.exec('DROP TABLE IF EXISTS sessoes, usuarios, agendamentos, servicos, pets, tutores');
 }
 
 export async function popularDadosDeExemplo(banco) {
   const { rows } = await banco.query('SELECT COUNT(*)::int AS total FROM servicos', []);
   if (rows[0].total > 0) return false;
+
+  // Usuário de demonstração (só nos dados de exemplo; na nuvem cada pessoa cria a própria conta)
+  await banco.query(
+    'INSERT INTO usuarios (nome, email, senha_hash) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING',
+    ['Usuário Demonstração', 'demo@petshop.com', await gerarHash('petshop123')]
+  );
 
   // Telefones e e-mails fictícios: o sistema fica aberto na internet
   const tutores = [

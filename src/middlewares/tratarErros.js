@@ -6,6 +6,7 @@ import AppError from '../utils/AppError.js';
 const ERROS_DO_BANCO = {
   '23P01': 'Horário ocupado: outra pessoa acabou de agendar neste horário',
   '23503': 'Este registro está ligado a outro, então a operação não pode ser feita',
+  '23505': 'Já existe um registro com este valor',
 };
 
 export function rotaNaoEncontrada(req, res) {

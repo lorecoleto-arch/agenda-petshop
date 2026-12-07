@@ -1,7 +1,7 @@
 // Conexão com o PostgreSQL.
 // - Na nuvem: DATABASE_URL aponta para o Neon e as conexões ficam num pool reaproveitável.
 // - No computador, sem DATABASE_URL: usa o PGlite (PostgreSQL embutido), só para desenvolver e testar.
-import { criarTabelas, popularDadosDeExemplo } from './dados.js';
+import { criarTabelas, garantirTabelas, popularDadosDeExemplo } from './dados.js';
 
 let conexao;
 
@@ -16,11 +16,14 @@ async function conectar() {
       connectionTimeoutMillis: 10000,
     });
     pool.on('error', (erro) => console.error('Conexão com o banco encerrada:', erro.message));
-    return {
+    const nuvem = {
       query: (sql, valores) => pool.query(sql, valores),
       exec: (sql) => pool.query(sql),
       fechar: () => pool.end(),
     };
+    // Cria as tabelas que ainda não existem (ex.: usuarios e sessoes) sem mexer nos dados
+    await garantirTabelas(nuvem);
+    return nuvem;
   }
   if (process.env.VERCEL) throw new Error('DATABASE_URL não configurada');
 
