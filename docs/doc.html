@@ -4,39 +4,42 @@
 <meta charset="utf-8">
 <title>Agenda PetShop — Documentação</title>
 <style>
-@page { size: A4; margin: 20mm 18mm 20mm 18mm;
+@page { size: A4; margin: 14mm 15mm 14mm 15mm;
   @bottom-center { content: "Agenda PetShop · Documentação · página " counter(page); font: 8.5pt Arial; color: #6b6f76; } }
 @page :first { @bottom-center { content: ""; } }
 * { box-sizing: border-box; }
-body { font: 10.5pt/1.5 Arial, sans-serif; color: #1c2b2a; margin: 0; }
+body { font: 10pt/1.38 Arial, sans-serif; color: #1c2b2a; margin: 0; }
 h1, h2, h3 { color: #0f766e; line-height: 1.25; break-after: avoid; }
-h2 { font-size: 17pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid #0f766e; }
-h2.secao { break-before: page; }
-h3 { font-size: 12.5pt; margin: 14pt 0 5pt; }
-p { margin: 0 0 7pt; }
-ul, ol { margin: 0 0 8pt; padding-left: 18pt; } li { margin-bottom: 3pt; }
-table { width: 100%; border-collapse: collapse; margin: 5pt 0 10pt; font-size: 9pt; line-height: 1.35; }
+h2 { font-size: 14pt; margin: 14pt 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid #0f766e; }
+h2.secao { }
+h3 { font-size: 11pt; margin: 9pt 0 3pt; }
+p { margin: 0 0 5pt; }
+ul, ol { margin: 0 0 5pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+table { width: 100%; border-collapse: collapse; margin: 3pt 0 7pt; font-size: 8.5pt; line-height: 1.25; }
 th { background: #0f766e; color: #fff; text-align: left; }
-th, td { border: 1px solid #d9d4c7; padding: 4pt 6pt; vertical-align: top; }
+th, td { border: 1px solid #d9d4c7; padding: 2.5pt 5pt; vertical-align: top; }
 tr { break-inside: avoid; } tr:nth-child(even) td { background: #f7f5f0; } thead { display: table-header-group; }
 code { font: 8.8pt Consolas, "Courier New", monospace; color: #8a3b12; }
-pre { font: 8.3pt/1.4 Consolas, "Courier New", monospace; background: #f1efe8; padding: 8pt 10pt; margin: 5pt 0 10pt; white-space: pre-wrap; break-inside: avoid; }
+pre { font: 7.6pt/1.25 Consolas, "Courier New", monospace; background: #f1efe8; padding: 5pt 8pt; margin: 3pt 0 7pt; white-space: pre-wrap; break-inside: avoid; }
 pre code { color: #1c2b2a; font-size: inherit; }
-figure { margin: 6pt 0 14pt; break-inside: avoid; text-align: center; }
-figure img { width: 74%; border: 1px solid #d9d4c7; }
-figure.diagrama img { width: 100%; border: 0; }
-figcaption { font-size: 9pt; color: #4e5d5b; margin-top: 4pt; font-weight: bold; }
+figure { margin: 4pt 0 8pt; break-inside: avoid; text-align: center; }
+figure img { width: 100%; border: 1px solid #d9d4c7; }
+figure.diagrama img { width: 78%; border: 0; }
+figcaption { font-size: 8pt; color: #4e5d5b; margin-top: 2pt; font-weight: bold; }
+.galeria { font-size: 0; }
+.galeria figure { display: inline-block; width: 32.5%; margin: 0 0.6% 6pt 0; vertical-align: top; font-size: 10pt; }
+.galeria figure:nth-child(3n) { margin-right: 0; }
 a { color: #0f766e; }
-.capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
+.capa { height: 262mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
 .capa h1 { color: #111; font-size: 30pt; margin: 6pt 0; }
 .capa .tag { color: #0f766e; font-weight: bold; font-size: 12pt; }
 .capa .cinza { color: #6b6f76; }
 .capa table { width: 120mm; margin: 14pt auto 0; font-size: 10.5pt; }
 .capa .links { border: 1.5px solid #0f766e; background: #eef6f4; padding: 10pt 12pt; margin: 16pt auto 0; width: 140mm; text-align: left; }
 .capa .links p { margin: 3pt 0; }
-.sumario { break-after: page; }
-.sumario ol { list-style: none; padding: 0; font-size: 12pt; }
-.sumario li { padding: 6pt 0; border-bottom: 1px dotted #d9d4c7; }
+.sumario { }
+.sumario ol { list-style: none; padding: 0; font-size: 10pt; columns: 2; margin: 0 0 4pt; }
+.sumario li { padding: 1pt 0; }
 </style>
 </head>
 <body>
@@ -224,40 +227,23 @@ a { color: #0f766e; }
 </table>
 <h3 id="32-estrutura-de-diretorios">3.2 Estrutura de diretórios</h3>
 <div class="highlight"><pre><span></span><code>agenda-petshop/
-├── database/
-│   └── schema.sql            estrutura do banco usada pelo sistema
-├── docs/
-│   ├── schema.sql            cópia do schema para importação manual (igual ao de database/)
-│   ├── arquitetura.svg       diagrama de arquitetura
-│   ├── der.svg               diagrama entidade-relacionamento
-│   ├── doc.html              fonte do PDF da documentação
-│   ├── documentacao.pdf      esta documentação em PDF
-│   ├── evidencias/           prints do sistema publicado
-│   └── chrome.mjs            gera os prints e o PDF
-├── public/                   VIEW (front-end estático)
-│   ├── index.html            agenda, pets, tutores e serviços (exige login)
-│   ├── login.html            entrar e criar conta
-│   ├── css/style.css
-│   └── js/
-│       ├── api.js            única porta de saída para a API (fetch + JSON)
-│       ├── app.js            tela principal
-│       └── login.js          tela de login/cadastro
-├── scripts/
-│   └── preparar-banco.js     cria as tabelas e os dados de exemplo (npm run banco)
+├── database/schema.sql     estrutura do banco usada pelo sistema
+├── docs/                   schema.sql, diagramas (.svg), PDF, prints (evidencias/) e chrome.mjs
+├── public/                 VIEW: index.html, login.html, css/style.css
+│   └── js/                 api.js (fetch para a API), app.js, login.js
+├── scripts/                preparar-banco.js (npm run banco)
 ├── src/
-│   ├── app.js                monta o Express (middlewares, rotas, estáticos)
-│   ├── server.js             sobe o servidor no computador (npm start)
-│   ├── config/               conexão com o banco, fuso horário, dados de exemplo
-│   ├── routes/index.js       todas as rotas da API
-│   ├── middlewares/          autenticar.js, tratarErros.js
-│   ├── controllers/          auth, tutor, pet, servico, agendamento, saude
-│   ├── services/             regras de negócio de cada entidade
-│   ├── repositories/         SQL de cada tabela
-│   └── utils/                validação, datas, hash de senha, AppError
-├── tests/api.test.js         testes automatizados (npm test)
-├── .env.example              modelo das variáveis de ambiente (sem segredos)
-├── package.json
-└── vercel.json               região e cabeçalhos de segurança da Vercel
+│   ├── app.js, server.js   monta o Express / sobe o servidor local
+│   ├── config/             conexão com o banco, fuso horário, dados de exemplo
+│   ├── routes/index.js     todas as rotas da API
+│   ├── middlewares/        autenticar.js, tratarErros.js
+│   ├── controllers/        auth, tutor, pet, servico, agendamento, saude
+│   ├── services/           regras de negócio de cada entidade
+│   ├── repositories/       SQL de cada tabela
+│   └── utils/              validação, datas, hash de senha, AppError
+├── tests/api.test.js       testes automatizados (npm test)
+├── .env.example            modelo das variáveis de ambiente (sem segredos)
+└── package.json, vercel.json
 </code></pre></div>
 <h2 class="secao" id="4-modelagem-do-banco-de-dados">4. Modelagem do banco de dados</h2>
 <h3 id="41-diagrama-entidade-relacionamento">4.1 Diagrama entidade-relacionamento</h3>
@@ -816,7 +802,7 @@ npm<span class="w"> </span>start<span class="w">    </span><span class="c1"># ht
 </ol>
 <h2 class="secao" id="7-evidencias-de-funcionamento">7. Evidências de funcionamento</h2>
 <p>Prints tirados do sistema publicado em <a href="https://agenda-petshop-theta.vercel.app">https://agenda-petshop-theta.vercel.app</a> (gerados com <code>node docs/chrome.mjs fotos</code>).</p>
-<figure><img src="evidencias/01-login-redirecionado.png"><figcaption>Proteção de rota: abrir o sistema sem login leva à tela de login</figcaption></figure>
+<div class="galeria"><figure><img src="evidencias/01-login-redirecionado.png"><figcaption>Proteção de rota: abrir o sistema sem login leva à tela de login</figcaption></figure>
 <figure><img src="evidencias/02-cadastro-usuario.png"><figcaption>Cadastro de usuário</figcaption></figure>
 <figure><img src="evidencias/03-login-senha-errada.png"><figcaption>Login com senha errada é recusado</figcaption></figure>
 <figure><img src="evidencias/04-login.png"><figcaption>Login com a conta criada</figcaption></figure>
@@ -826,7 +812,6 @@ npm<span class="w"> </span>start<span class="w">    </span><span class="c1"># ht
 <figure><img src="evidencias/08-cadastro-tutor-listado.png"><figcaption>Cadastro de tutor: tutor aparece na listagem</figcaption></figure>
 <figure><img src="evidencias/09-edicao-tutor-formulario.png"><figcaption>Edição de tutor: formulário em modo edição</figcaption></figure>
 <figure><img src="evidencias/10-edicao-tutor-salva.png"><figcaption>Edição de tutor: telefone atualizado na listagem</figcaption></figure>
-<figure><img src="evidencias/11-exclusao-tutor.png"><figcaption>Exclusão de tutor: some da listagem</figcaption></figure>
-<figure><img src="evidencias/12-regra-horario-ocupado.png"><figcaption>Regra de negócio: o servidor recusa horário já ocupado</figcaption></figure>
+<figure><img src="evidencias/11-exclusao-tutor.png"><figcaption>Exclusão de tutor: some da listagem</figcaption></figure></div>
 </body>
 </html>

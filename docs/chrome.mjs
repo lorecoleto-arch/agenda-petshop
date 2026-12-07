@@ -163,22 +163,6 @@ try {
     await foto('11-exclusao-tutor.png');
     console.log('  aviso:', await aviso());
 
-    // 8) Regra de negócio: tentativa de agendar num horário ocupado
-    await clicar('[data-aba="agenda"]');
-    await dormir(500);
-    const resultado = await js(`(async () => {
-      const lista = [...document.querySelectorAll('#lista-agenda .item-agenda.status-agendado .horario')];
-      if (!lista.length) return 'sem agendamentos neste dia';
-      const hora = lista[0].firstChild.textContent.trim();
-      const f = document.querySelector('#form-agendamento');
-      f.inicio.value = document.querySelector('#filtro-data').value + 'T' + hora;
-      f.requestSubmit();
-      return 'tentou ' + hora;
-    })()`);
-    console.log('  conflito:', resultado);
-    await dormir(1500);
-    await foto('12-regra-horario-ocupado.png');
-
     await clicar('#sair');
     await dormir(1500);
     console.log('Prints salvos em docs/evidencias');

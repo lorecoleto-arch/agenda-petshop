@@ -84,40 +84,23 @@ O navegador carrega as páginas (`login.html`, `index.html`) pela CDN da Vercel.
 
 ```
 agenda-petshop/
-├── database/
-│   └── schema.sql            estrutura do banco usada pelo sistema
-├── docs/
-│   ├── schema.sql            cópia do schema para importação manual (igual ao de database/)
-│   ├── arquitetura.svg       diagrama de arquitetura
-│   ├── der.svg               diagrama entidade-relacionamento
-│   ├── doc.html              fonte do PDF da documentação
-│   ├── documentacao.pdf      esta documentação em PDF
-│   ├── evidencias/           prints do sistema publicado
-│   └── chrome.mjs            gera os prints e o PDF
-├── public/                   VIEW (front-end estático)
-│   ├── index.html            agenda, pets, tutores e serviços (exige login)
-│   ├── login.html            entrar e criar conta
-│   ├── css/style.css
-│   └── js/
-│       ├── api.js            única porta de saída para a API (fetch + JSON)
-│       ├── app.js            tela principal
-│       └── login.js          tela de login/cadastro
-├── scripts/
-│   └── preparar-banco.js     cria as tabelas e os dados de exemplo (npm run banco)
+├── database/schema.sql     estrutura do banco usada pelo sistema
+├── docs/                   schema.sql, diagramas (.svg), PDF, prints (evidencias/) e chrome.mjs
+├── public/                 VIEW: index.html, login.html, css/style.css
+│   └── js/                 api.js (fetch para a API), app.js, login.js
+├── scripts/                preparar-banco.js (npm run banco)
 ├── src/
-│   ├── app.js                monta o Express (middlewares, rotas, estáticos)
-│   ├── server.js             sobe o servidor no computador (npm start)
-│   ├── config/               conexão com o banco, fuso horário, dados de exemplo
-│   ├── routes/index.js       todas as rotas da API
-│   ├── middlewares/          autenticar.js, tratarErros.js
-│   ├── controllers/          auth, tutor, pet, servico, agendamento, saude
-│   ├── services/             regras de negócio de cada entidade
-│   ├── repositories/         SQL de cada tabela
-│   └── utils/                validação, datas, hash de senha, AppError
-├── tests/api.test.js         testes automatizados (npm test)
-├── .env.example              modelo das variáveis de ambiente (sem segredos)
-├── package.json
-└── vercel.json               região e cabeçalhos de segurança da Vercel
+│   ├── app.js, server.js   monta o Express / sobe o servidor local
+│   ├── config/             conexão com o banco, fuso horário, dados de exemplo
+│   ├── routes/index.js     todas as rotas da API
+│   ├── middlewares/        autenticar.js, tratarErros.js
+│   ├── controllers/        auth, tutor, pet, servico, agendamento, saude
+│   ├── services/           regras de negócio de cada entidade
+│   ├── repositories/       SQL de cada tabela
+│   └── utils/              validação, datas, hash de senha, AppError
+├── tests/api.test.js       testes automatizados (npm test)
+├── .env.example            modelo das variáveis de ambiente (sem segredos)
+└── package.json, vercel.json
 ```
 
 ## 4. Modelagem do banco de dados
@@ -322,6 +305,3 @@ Prints tirados do sistema publicado em <https://agenda-petshop-theta.vercel.app>
 
 **Exclusão de tutor: some da listagem**
 ![Exclusão](docs/evidencias/11-exclusao-tutor.png)
-
-**Regra de negócio: o servidor recusa horário já ocupado**
-![Horário ocupado](docs/evidencias/12-regra-horario-ocupado.png)
