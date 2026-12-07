@@ -10,7 +10,9 @@
     "dev": "node --watch src/server.js",
     "test": "node --test",
     "banco": "node --env-file-if-exists=.env.local scripts/preparar-banco.js",
-    "banco:reset": "node --env-file-if-exists=.env.local scripts/preparar-banco.js --reset"
+    "banco:reset": "node --env-file-if-exists=.env.local scripts/preparar-banco.js --reset",
+    "docs:fotos": "node docs/chrome.mjs fotos",
+    "docs:pdf": "node docs/chrome.mjs pdf"
   },
   "engines": {
     "node": "24.x"

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 700" width="940" height="700" font-family="Arial, Helvetica, sans-serif">
+<rect width="940" height="700" fill="#ffffff"/>
+<text x="30" y="34" font-size="18" font-weight="bold" fill="#1c2b2a">DER — Agenda PetShop (PostgreSQL)</text>
+<text x="910" y="34" font-size="11" fill="#6b6f76" text-anchor="end">PK chave primária · FK chave estrangeira · UK único · NULL opcional (demais NOT NULL)</text>
+<text x="30" y="508" font-size="12" font-weight="bold" fill="#0f766e">AUTENTICAÇÃO</text>
+<line x1="30" y1="495" x2="640" y2="495" stroke="#d9d4c7" stroke-dasharray="4 4"/>
+<rect x="30" y="60" width="250" height="134" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M30 68 a8 8 0 0 1 8 -8 h234 a8 8 0 0 1 8 8 v24 h-250 z" fill="#0f766e"/>
+<text x="155.0" y="81" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">tutores</text>
+<text x="40" y="108" font-size="10.5" font-weight="bold" fill="#b45309">PK</text>
+<text x="68" y="108" font-size="12.5" fill="#1c2b2a" font-weight="bold">id</text>
+<text x="270" y="108" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="31" y="116" width="248" height="24" fill="#f7f5f0"/>
+<text x="68" y="132" font-size="12.5" fill="#1c2b2a">nome</text>
+<text x="270" y="132" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<text x="68" y="156" font-size="12.5" fill="#1c2b2a">telefone</text>
+<text x="270" y="156" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<rect x="31" y="164" width="248" height="24" fill="#f7f5f0"/>
+<text x="68" y="180" font-size="12.5" fill="#1c2b2a">email</text>
+<text x="270" y="180" font-size="11" fill="#6b6f76" text-anchor="end">TEXT  NULL</text>
+<rect x="345" y="60" width="250" height="182" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M345 68 a8 8 0 0 1 8 -8 h234 a8 8 0 0 1 8 8 v24 h-250 z" fill="#0f766e"/>
+<text x="470.0" y="81" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">pets</text>
+<text x="355" y="108" font-size="10.5" font-weight="bold" fill="#b45309">PK</text>
+<text x="383" y="108" font-size="12.5" fill="#1c2b2a" font-weight="bold">id</text>
+<text x="585" y="108" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="346" y="116" width="248" height="24" fill="#f7f5f0"/>
+<text x="383" y="132" font-size="12.5" fill="#1c2b2a">nome</text>
+<text x="585" y="132" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<text x="383" y="156" font-size="12.5" fill="#1c2b2a">especie</text>
+<text x="585" y="156" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<rect x="346" y="164" width="248" height="24" fill="#f7f5f0"/>
+<text x="383" y="180" font-size="12.5" fill="#1c2b2a">raca</text>
+<text x="585" y="180" font-size="11" fill="#6b6f76" text-anchor="end">TEXT  NULL</text>
+<text x="383" y="204" font-size="12.5" fill="#1c2b2a">porte</text>
+<text x="585" y="204" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<rect x="346" y="212" width="248" height="24" fill="#f7f5f0"/>
+<text x="355" y="228" font-size="10.5" font-weight="bold" fill="#1d4ed8">FK</text>
+<text x="383" y="228" font-size="12.5" fill="#1c2b2a">tutor_id</text>
+<text x="585" y="228" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="660" y="60" width="250" height="230" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M660 68 a8 8 0 0 1 8 -8 h234 a8 8 0 0 1 8 8 v24 h-250 z" fill="#0f766e"/>
+<text x="785.0" y="81" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">agendamentos</text>
+<text x="670" y="108" font-size="10.5" font-weight="bold" fill="#b45309">PK</text>
+<text x="698" y="108" font-size="12.5" fill="#1c2b2a" font-weight="bold">id</text>
+<text x="900" y="108" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="661" y="116" width="248" height="24" fill="#f7f5f0"/>
+<text x="670" y="132" font-size="10.5" font-weight="bold" fill="#1d4ed8">FK</text>
+<text x="698" y="132" font-size="12.5" fill="#1c2b2a">pet_id</text>
+<text x="900" y="132" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<text x="670" y="156" font-size="10.5" font-weight="bold" fill="#1d4ed8">FK</text>
+<text x="698" y="156" font-size="12.5" fill="#1c2b2a">servico_id</text>
+<text x="900" y="156" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="661" y="164" width="248" height="24" fill="#f7f5f0"/>
+<text x="698" y="180" font-size="12.5" fill="#1c2b2a">inicio</text>
+<text x="900" y="180" font-size="11" fill="#6b6f76" text-anchor="end">TIMESTAMP</text>
+<text x="698" y="204" font-size="12.5" fill="#1c2b2a">fim</text>
+<text x="900" y="204" font-size="11" fill="#6b6f76" text-anchor="end">TIMESTAMP</text>
+<rect x="661" y="212" width="248" height="24" fill="#f7f5f0"/>
+<text x="698" y="228" font-size="12.5" fill="#1c2b2a">valor</text>
+<text x="900" y="228" font-size="11" fill="#6b6f76" text-anchor="end">NUMERIC(10,2)</text>
+<text x="698" y="252" font-size="12.5" fill="#1c2b2a">status</text>
+<text x="900" y="252" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<rect x="661" y="260" width="248" height="24" fill="#f7f5f0"/>
+<text x="698" y="276" font-size="12.5" fill="#1c2b2a">observacao</text>
+<text x="900" y="276" font-size="11" fill="#6b6f76" text-anchor="end">TEXT  NULL</text>
+<rect x="345" y="330" width="250" height="134" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M345 338 a8 8 0 0 1 8 -8 h234 a8 8 0 0 1 8 8 v24 h-250 z" fill="#0f766e"/>
+<text x="470.0" y="351" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">servicos</text>
+<text x="355" y="378" font-size="10.5" font-weight="bold" fill="#b45309">PK</text>
+<text x="383" y="378" font-size="12.5" fill="#1c2b2a" font-weight="bold">id</text>
+<text x="585" y="378" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="346" y="386" width="248" height="24" fill="#f7f5f0"/>
+<text x="383" y="402" font-size="12.5" fill="#1c2b2a">nome</text>
+<text x="585" y="402" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<text x="383" y="426" font-size="12.5" fill="#1c2b2a">preco_base</text>
+<text x="585" y="426" font-size="11" fill="#6b6f76" text-anchor="end">NUMERIC(10,2)</text>
+<rect x="346" y="434" width="248" height="24" fill="#f7f5f0"/>
+<text x="383" y="450" font-size="12.5" fill="#1c2b2a">duracao_min</text>
+<text x="585" y="450" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="30" y="520" width="250" height="158" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M30 528 a8 8 0 0 1 8 -8 h234 a8 8 0 0 1 8 8 v24 h-250 z" fill="#0f766e"/>
+<text x="155.0" y="541" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">usuarios</text>
+<text x="40" y="568" font-size="10.5" font-weight="bold" fill="#b45309">PK</text>
+<text x="68" y="568" font-size="12.5" fill="#1c2b2a" font-weight="bold">id</text>
+<text x="270" y="568" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="31" y="576" width="248" height="24" fill="#f7f5f0"/>
+<text x="68" y="592" font-size="12.5" fill="#1c2b2a">nome</text>
+<text x="270" y="592" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<text x="40" y="616" font-size="10.5" font-weight="bold" fill="#7c3aed">UK</text>
+<text x="68" y="616" font-size="12.5" fill="#1c2b2a">email</text>
+<text x="270" y="616" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<rect x="31" y="624" width="248" height="24" fill="#f7f5f0"/>
+<text x="68" y="640" font-size="12.5" fill="#1c2b2a">senha_hash</text>
+<text x="270" y="640" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<text x="68" y="664" font-size="12.5" fill="#1c2b2a">criado_em</text>
+<text x="270" y="664" font-size="11" fill="#6b6f76" text-anchor="end">TIMESTAMP</text>
+<rect x="345" y="520" width="250" height="158" rx="8" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>
+<path d="M345 528 a8 8 0 0 1 8 -8 h234 a8 8 0 0 1 8 8 v24 h-250 z" fill="#0f766e"/>
+<text x="470.0" y="541" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">sessoes</text>
+<text x="355" y="568" font-size="10.5" font-weight="bold" fill="#b45309">PK</text>
+<text x="383" y="568" font-size="12.5" fill="#1c2b2a" font-weight="bold">id</text>
+<text x="585" y="568" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<rect x="346" y="576" width="248" height="24" fill="#f7f5f0"/>
+<text x="355" y="592" font-size="10.5" font-weight="bold" fill="#1d4ed8">FK</text>
+<text x="383" y="592" font-size="12.5" fill="#1c2b2a">usuario_id</text>
+<text x="585" y="592" font-size="11" fill="#6b6f76" text-anchor="end">INTEGER</text>
+<text x="355" y="616" font-size="10.5" font-weight="bold" fill="#7c3aed">UK</text>
+<text x="383" y="616" font-size="12.5" fill="#1c2b2a">token_hash</text>
+<text x="585" y="616" font-size="11" fill="#6b6f76" text-anchor="end">TEXT</text>
+<rect x="346" y="624" width="248" height="24" fill="#f7f5f0"/>
+<text x="383" y="640" font-size="12.5" fill="#1c2b2a">criado_em</text>
+<text x="585" y="640" font-size="11" fill="#6b6f76" text-anchor="end">TIMESTAMP</text>
+<text x="383" y="664" font-size="12.5" fill="#1c2b2a">expira_em</text>
+<text x="585" y="664" font-size="11" fill="#6b6f76" text-anchor="end">TIMESTAMP</text>
+<path d="M280 104.0 H312.5 V224.0 H345" stroke="#1c2b2a" stroke-width="1.5" fill="none"/>
+<path d="M288 97.0 v14 M294 97.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<path d="M345 216.0 L333 224.0 L345 232.0 M333 224.0 H345" stroke="#1c2b2a" stroke-width="1.5" fill="none"/><path d="M328 217.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<text x="312.5" y="96.0" font-size="11" fill="#0f766e" text-anchor="middle">1 : N</text>
+<path d="M595 104.0 H627.5 V128.0 H660" stroke="#1c2b2a" stroke-width="1.5" fill="none"/>
+<path d="M603 97.0 v14 M609 97.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<path d="M660 120.0 L648 128.0 L660 136.0 M648 128.0 H660" stroke="#1c2b2a" stroke-width="1.5" fill="none"/><path d="M643 121.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<text x="627.5" y="96.0" font-size="11" fill="#0f766e" text-anchor="middle">1 : N</text>
+<path d="M595 374.0 H630 V152.0 H660" stroke="#1c2b2a" stroke-width="1.5" fill="none"/>
+<path d="M603 367.0 v14 M609 367.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<path d="M660 144.0 L648 152.0 L660 160.0 M648 152.0 H660" stroke="#1c2b2a" stroke-width="1.5" fill="none"/><path d="M643 145.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<text x="624" y="263.0" font-size="11" fill="#0f766e" text-anchor="end">1 : N</text>
+<path d="M280 564.0 H312.5 V588.0 H345" stroke="#1c2b2a" stroke-width="1.5" fill="none"/>
+<path d="M288 557.0 v14 M294 557.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<path d="M345 580.0 L333 588.0 L345 596.0 M333 588.0 H345" stroke="#1c2b2a" stroke-width="1.5" fill="none"/><path d="M328 581.0 v14" stroke="#1c2b2a" stroke-width="1.5"/>
+<text x="312.5" y="556.0" font-size="11" fill="#0f766e" text-anchor="middle">1 : N</text>
+<g font-size="11" fill="#4e5d5b">
+<text x="672" y="335" font-weight="bold" fill="#0f766e">Chaves estrangeiras:</text>
+<text x="672" y="350">• pets.tutor_id → tutores.id</text>
+<text x="672" y="365">   (ON DELETE RESTRICT)</text>
+<text x="672" y="380">• agendamentos.pet_id → pets.id</text>
+<text x="672" y="395">   (ON DELETE RESTRICT)</text>
+<text x="672" y="410">• agendamentos.servico_id → servicos.id</text>
+<text x="672" y="425">• sessoes.usuario_id → usuarios.id</text>
+<text x="672" y="440">   (ON DELETE CASCADE)</text>
+<text x="672" y="455"></text>
+<text x="672" y="470">CHECK: especie, porte, status, fim &gt; inicio</text>
+<text x="672" y="485">EXCLUDE sem_sobreposicao: dois</text>
+<text x="672" y="500">agendamentos &quot;agendado&quot; não podem</text>
+<text x="672" y="515">ter horários sobrepostos</text>
+</g>
+</svg>
