@@ -13,12 +13,6 @@ Sistema web de agendamento de banho e tosa para petshop, com front-end, API REST
 | **Aplicação publicada** | <https://agenda-petshop-theta.vercel.app> |
 | **Repositório GitHub** | <https://github.com/lorecoleto-arch/agenda-petshop> |
 
-| Integrante | RA |
-|---|---|
-| Lorena Coleto | 842835 |
-| Leticia Bemfica | 843937 |
-| Pedro Henrique Barbosa Martins | 843044 |
-| Samuel Jacinto Soares | 842870 |
 
 ## 2. Visão geral e escopo
 
